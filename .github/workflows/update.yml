@@ -4,6 +4,8 @@ on:
     - cron: "5,20,35,50 0-2 * * *"   # 5:35 to 8:20 AM India time
     - cron: "25 3-23/2 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: write
   pages: write
@@ -26,7 +28,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html state.json
           git diff --cached --quiet || (git commit -m "Update daily videos" && git push)
-          mkdir _site && cp index.html _site/
+          mkdir _site && cp index.html manifest.webmanifest icon-*.png _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

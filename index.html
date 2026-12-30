@@ -6,6 +6,9 @@
 <title>Daily Prayers</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#7a1f2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;-webkit-text-size-adjust:none;text-size-adjust:none;background:#fff;font-family:"Noto Sans Malayalam","Nirmala UI",Roboto,sans-serif}
@@ -19,9 +22,12 @@ b,small,i{display:block;font-style:normal}
 b{font-size:30px;line-height:1.3}
 small{font-size:20px;line-height:1.35}
 i{font-size:22px;line-height:1.4;font-weight:700}
+#install{display:block;width:calc(100% - 16px);margin:8px 8px 0;padding:18px;border:0;border-radius:18px;background:#111;color:#fff;font-family:inherit;font-size:24px;line-height:1.3;font-weight:700}
+#install[hidden]{display:none}
 </style>
 </head>
 <body>
+<button id="install" hidden>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക<br>Install app</button>
 <main>
 <a style="background:#7a1f2b" href="https://www.youtube.com/watch?v=lmnsFfHSmBM"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M27 4h10v16h15v10H37v30H27V30H12V20h15z"/></svg><span><b>വിശുദ്ധ കുർബാന</b><small>Goodness TV</small><i>ഡിസംബർ 30</i></span></a>
 <a style="background:#5b2a86" href="https://www.youtube.com/watch?v=4WmSz0NLrvo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M27 4h10v16h15v10H37v30H27V30H12V20h15z"/></svg><span><b>സീറോ മലബാർ</b><small>Holy Mass, Fr Jinu Pallipatt</small><i>ഡിസംബർ 30</i></span></a>
@@ -29,6 +35,11 @@ i{font-size:22px;line-height:1.4;font-weight:700}
 <a style="background:#0c5c4c" href="https://www.youtube.com/watch?v=HEjQjfdD2eE"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><circle cx="32" cy="7" r="5"/><circle cx="18" cy="11" r="5"/><circle cx="46" cy="11" r="5"/><circle cx="11" cy="23" r="5"/><circle cx="53" cy="23" r="5"/><circle cx="18" cy="34" r="5"/><circle cx="46" cy="34" r="5"/><path d="M29 36h6v7h7v6h-7v12h-6V49h-7v-6h7z"/></g></svg><span><b>ജപമാല</b><small>Rosary, Sunday Music</small><i>ഡിസംബർ 30</i></span></a>
 </main>
 <script>
+// Chrome offers this event only when the page can be installed and is not installed yet.
+{ const b = document.getElementById('install'); let ask;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; b.hidden = false; });
+  addEventListener('appinstalled', () => { b.hidden = true; });
+  b.addEventListener('click', () => { b.hidden = true; if (ask) ask.prompt(); ask = null; }); }
 // Reload when the page is opened again later, so it never shows yesterday's links.
 { const t = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - t > 6e5) location.reload(); }); }
 </script>
